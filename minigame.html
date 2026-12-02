@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Game Chef Tungku — Red Pizza Tungku Cirebon</title>
+  <meta name="description" content="Mainkan Mini Game membuat pizza sesuai pesanan pelanggan dan mengantarkannya di dapur Red Pizza Tungku Cirebon!">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-oven-pattern antialiased selection:bg-red-700 selection:text-white">
+
+  <div id="site-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Top Arcade HUD -->
+    <section class="mb-6 rounded-3xl bg-gradient-to-r from-[#28110a] via-[#4a160e] to-[#8e1818] text-white p-5 sm:p-6 shadow-xl border border-amber-900/40">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-[#23140e] text-[11px] font-black uppercase tracking-wider">
+              🎮 Halaman 4 • Mini Game
+            </span>
+            <span class="text-xs text-amber-200 font-semibold">Dapur Red Pizza Tungku Cipto</span>
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl font-black">Chef Tungku Cirebon: Buat &amp; Antar Pizza!</h1>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
+          <div class="bg-black/25 rounded-2xl px-3 py-2 border border-white/10">
+            <p class="text-[10px] uppercase tracking-wider text-amber-200/80 font-bold">Skor</p>
+            <p id="hud-score" class="font-display text-xl font-black text-white">0</p>
+          </div>
+          <div class="bg-black/25 rounded-2xl px-3 py-2 border border-white/10">
+            <p class="text-[10px] uppercase tracking-wider text-amber-200/80 font-bold">Omzet</p>
+            <p id="hud-cash" class="font-display text-lg font-black text-emerald-300">Rp 0</p>
+          </div>
+          <div class="bg-black/25 rounded-2xl px-3 py-2 border border-white/10">
+            <p class="text-[10px] uppercase tracking-wider text-amber-200/80 font-bold">Dilayani</p>
+            <p id="hud-served" class="font-display text-xl font-black text-amber-300">0</p>
+          </div>
+          <div class="bg-black/25 rounded-2xl px-3 py-2 border border-white/10">
+            <p class="text-[10px] uppercase tracking-wider text-amber-200/80 font-bold">Waktu</p>
+            <p id="hud-timer" class="font-display text-xl font-black text-amber-100">02:00</p>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-black/25 rounded-2xl px-3 py-2 border border-white/10 flex flex-col justify-center">
+            <p class="text-[10px] uppercase tracking-wider text-amber-200/80 font-bold">Rekor</p>
+            <p id="hud-highscore" class="font-display text-lg font-black text-yellow-300">0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Controls & Sound -->
+      <div class="mt-4 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-start-rush" type="button" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#23140e] text-xs font-extrabold transition-colors">
+            ⚡ Mulai Mode Rush (2 Menit)
+          </button>
+          <button id="btn-start-chill" type="button" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/20 transition-colors">
+            ☕ Mode Santai (Tanpa Batas Waktu)
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="hud-combo" class="hidden px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold">
+            🔥 Combo x2!
+          </span>
+          <button id="btn-sound-toggle" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold inline-flex items-center gap-1.5">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+            <span id="sound-label">Suara: Nyala</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- LEFT: Customer Counter + Order Ticket + Serve Button -->
+      <section class="lg:col-span-4 space-y-5">
+        <!-- Customer Card -->
+        <div id="customer-counter-box" class="bg-white rounded-3xl border-2 border-[#ead9c5] shadow-lg p-5 transition-all">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-red-700">Meja Pelanggan</span>
+            <span id="order-badge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold">Pesanan #1</span>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div id="customer-avatar" class="w-16 h-16 rounded-2xl bg-[#fcf3e8] border border-[#e7d0b5] flex items-center justify-center text-4xl shrink-0">
+              🧑
+            </div>
+            <div class="min-w-0">
+              <h2 id="customer-name" class="font-display text-xl font-black text-[#23140e]">Kang Dimas</h2>
+              <p id="customer-quote" class="text-xs text-stone-600 italic mt-0.5 leading-snug">"Teh, pesan Traffic Light Pizza yang pinggirannya renyah ya!"</p>
+            </div>
+          </div>
+
+          <!-- Patience Bar -->
+          <div class="mt-4">
+            <div class="flex items-center justify-between text-[11px] font-bold text-stone-500 mb-1">
+              <span>Kesabaran Pelanggan</span>
+              <span id="patience-text">100%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-stone-200 overflow-hidden">
+              <div id="patience-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Ticket Checklist -->
+        <div class="bg-[#fffdf9] rounded-3xl border-2 border-dashed border-[#d9b894] shadow-md p-5">
+          <div class="flex items-center justify-between pb-3 border-b border-[#efe0ce]">
+            <div>
+              <p class="text-[10px] font-extrabold uppercase tracking-widest text-stone-400">Struk Dapur</p>
+              <h3 id="ticket-pizza-name" class="font-display text-xl font-black text-[#c62828]">Traffic Light Pizza</h3>
+            </div>
+            <span id="ticket-price" class="font-extrabold text-sm text-[#23140e] bg-amber-100 px-2.5 py-1 rounded-lg">Rp 79.000</span>
+          </div>
+
+          <div class="mt-3 space-y-2 text-xs" id="ticket-checklist">
+            <!-- Checklist rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Serve / Deliver Button -->
+        <div id="serve-panel" class="rounded-3xl bg-gradient-to-br from-[#23140e] to-[#4a2016] text-white p-5 shadow-lg border border-amber-900/40">
+          <p class="text-xs text-amber-200 font-bold mb-2">Langkah Terakhir: Antarkan Pesanan</p>
+          <button id="btn-serve-customer" type="button" disabled class="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 disabled:bg-stone-700 disabled:text-stone-400 hover:bg-emerald-500 text-white font-extrabold text-sm transition-all flex items-center justify-center gap-2 shadow-lg">
+            <span>🍽️ Berikan Pizza ke Pelanggan!</span>
+          </button>
+          <p id="serve-hint" class="text-[11px] text-amber-100/75 mt-2 text-center">Selesaikan adonan, saus, keju, topping, lalu panggang di tungku dulu.</p>
+        </div>
+      </section>
+
+      <!-- CENTER & RIGHT: Interactive Pizza Canvas + Kitchen Stations -->
+      <section class="lg:col-span-8 space-y-5">
+        <!-- Interactive Prep Board & Wood-Fired Oven -->
+        <div class="bg-white rounded-3xl border border-[#ead9c5] shadow-lg p-5 sm:p-6">
+          <!-- Step Indicator -->
+          <div class="grid grid-cols-5 gap-1.5 mb-5 text-center text-[11px] font-bold" id="kitchen-steps-bar">
+            <div data-kstep="1" class="kstep px-2 py-2 rounded-xl bg-red-600 text-white">1. Adonan</div>
+            <div data-kstep="2" class="kstep px-2 py-2 rounded-xl bg-stone-100 text-stone-500">2. Saus &amp; Keju</div>
+            <div data-kstep="3" class="kstep px-2 py-2 rounded-xl bg-stone-100 text-stone-500">3. Topping</div>
+            <div data-kstep="4" class="kstep px-2 py-2 rounded-xl bg-stone-100 text-stone-500">4. Tungku</div>
+            <div data-kstep="5" class="kstep px-2 py-2 rounded-xl bg-stone-100 text-stone-500">5. Sajikan</div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <!-- Pizza Canvas -->
+            <div class="md:col-span-7 flex flex-col items-center">
+              <div class="relative bg-[#f5e7d4] rounded-3xl p-4 border-2 border-[#dfc2a1] shadow-inner w-full flex flex-col items-center">
+                <canvas id="pizza-canvas" width="340" height="340" class="w-full max-w-[320px] h-auto cursor-pointer select-none rounded-full"></canvas>
+                <p id="canvas-instruction" class="mt-2 text-xs font-bold text-[#664532] text-center">
+                  Klik adonan (atau tombol Pipihkan) untuk membuat adonan tipis tungku!
+                </p>
+              </div>
+              <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+                <button id="btn-flatten-dough" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#23140e] text-xs font-extrabold shadow">
+                  🫓 Pipihkan Adonan (<span id="dough-progress-label">0/3</span>)
+                </button>
+                <button id="btn-reset-pizza" type="button" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-red-50 text-stone-700 hover:text-red-700 text-xs font-bold border border-stone-200">
+                  🗑️ Ulangi Adonan
+                </button>
+              </div>
+            </div>
+
+            <!-- Wood-Fired Brick Oven Panel -->
+            <div class="md:col-span-5 bg-[#25110b] text-white rounded-3xl p-5 border-2 border-[#4d2417] shadow-xl">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">🔥 Tungku Bata Kayu</span>
+                <span id="oven-status-badge" class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-bold text-amber-100">Siap Panas</span>
+              </div>
+
+              <!-- Visual Oven Mouth -->
+              <div class="relative h-32 rounded-t-full rounded-b-xl bg-gradient-to-t from-[#ff6d00]/40 via-[#4a160c] to-[#1a0a06] border-4 border-[#6e3523] overflow-hidden flex items-end justify-center p-3">
+                <!-- Flames -->
+                <div class="flex items-end gap-2">
+                  <div class="w-6 h-12 rounded-full bg-gradient-to-t from-red-600 via-orange-500 to-yellow-300 flame-flicker opacity-85"></div>
+                  <div class="w-8 h-16 rounded-full bg-gradient-to-t from-red-600 via-orange-400 to-yellow-200 flame-flicker"></div>
+                  <div class="w-6 h-11 rounded-full bg-gradient-to-t from-red-600 via-orange-500 to-yellow-300 flame-flicker opacity-85"></div>
+                </div>
+                <div id="oven-pizza-indicator" class="hidden absolute inset-0 bg-black/35 flex flex-col items-center justify-center">
+                  <span class="text-4xl animate-bounce">🍕</span>
+                  <span class="text-[11px] font-extrabold text-amber-200 mt-1">Sedang Dipanggang...</span>
+                </div>
+              </div>
+
+              <!-- Bake Progress Meter -->
+              <div class="mt-4">
+                <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+                  <span class="text-amber-100/80">Tingkat Kematangan</span>
+                  <span id="bake-percent-label" class="text-amber-300">0%</span>
+                </div>
+                <div class="relative w-full h-4 rounded-full bg-stone-800 overflow-hidden border border-stone-700">
+                  <!-- Perfect zone marker 48% - 82% -->
+                  <div class="absolute top-0 bottom-0 bg-emerald-500/35 border-x border-emerald-400" style="left: 48%; width: 34%;"></div>
+                  <div id="bake-progress-bar" class="h-full bg-gradient-to-r from-amber-300 via-orange-500 to-red-600 transition-all duration-75" style="width: 0%;"></div>
+                </div>
+                <div class="flex justify-between text-[10px] text-stone-400 mt-1">
+                  <span>Mentah</span>
+                  <span class="text-emerald-400 font-bold">Zona Renyah Pas!</span>
+                  <span class="text-red-400">Gosong</span>
+                </div>
+              </div>
+
+              <div class="mt-4 grid grid-cols-1 gap-2">
+                <button id="btn-bake-toggle" type="button" class="w-full py-3 rounded-xl bg-gradient-to-r from-orange-600 to-red-600 hover:brightness-110 text-white font-extrabold text-xs shadow-lg transition-all">
+                  🔥 Masukkan ke Tungku!
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ingredients & Sauce Tray -->
+        <div class="bg-white rounded-3xl border border-[#ead9c5] shadow-lg p-5 sm:p-6 space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Sauce & Cheese -->
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-stone-500 mb-2.5">1. Pilih Saus &amp; Keju</h3>
+              <div class="grid grid-cols-2 gap-2.5" id="sauce-cheese-tray">
+                <button type="button" data-action="sauce" data-val="tomato" class="ingredient-btn p-3 rounded-2xl border-2 border-[#ead9c5] bg-[#fcf8f2] text-left hover:border-red-400">
+                  <span class="text-xl block mb-0.5">🍅</span>
+                  <span class="text-xs font-extrabold text-[#23140e] block">Saus Tomat Italia</span>
+                  <span class="text-[10px] text-stone-500">Klasik segar</span>
+                </button>
+                <button type="button" data-action="sauce" data-val="carbonara" class="ingredient-btn p-3 rounded-2xl border-2 border-[#ead9c5] bg-[#fcf8f2] text-left hover:border-amber-400">
+                  <span class="text-xl block mb-0.5">🥛</span>
+                  <span class="text-xs font-extrabold text-[#23140e] block">Krim Carbonara</span>
+                  <span class="text-[10px] text-stone-500">Gurih creamy</span>
+                </button>
+                <button type="button" data-action="cheese" data-val="mozzarella" class="ingredient-btn p-3 rounded-2xl border-2 border-[#ead9c5] bg-[#fcf8f2] text-left hover:border-amber-400">
+                  <span class="text-xl block mb-0.5">🧀</span>
+                  <span class="text-xs font-extrabold text-[#23140e] block">Mozzarella</span>
+                  <span class="text-[10px] text-stone-500">Keju lumer standar</span>
+                </button>
+                <button type="button" data-action="cheese" data-val="four_cheese" class="ingredient-btn p-3 rounded-2xl border-2 border-[#ead9c5] bg-[#fcf8f2] text-left hover:border-amber-400">
+                  <span class="text-xl block mb-0.5">🧈</span>
+                  <span class="text-xs font-extrabold text-[#23140e] block">4-Cheese Mix</span>
+                  <span class="text-[10px] text-stone-500">Quattro Formaggi</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Toppings -->
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-stone-500 mb-2.5">2. Taburkan Topping (Klik Bahan Lalu Klik Pizza / Langsung Tabur)</h3>
+              <div class="grid grid-cols-3 gap-2" id="toppings-tray">
+                <!-- Populated by minigame.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Result Feedback Modal -->
+    <div id="result-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-[#ead9c5] animate-pop text-center">
+        <div id="modal-emoji" class="text-5xl mb-2">🤩</div>
+        <h2 id="modal-title" class="font-display text-2xl font-black text-[#23140e]">Mantap Sekali, Chef!</h2>
+        <p id="modal-subtitle" class="text-xs sm:text-sm text-stone-600 mt-1 mb-4">Pelanggan sangat puas dengan pizza tungku buatanmu.</p>
+
+        <div id="modal-breakdown" class="bg-[#fcf8f2] border border-[#ead9c5] rounded-2xl p-4 text-left text-xs space-y-1.5 mb-5"></div>
+
+        <button id="btn-next-customer" type="button" class="w-full btn-primary py-3 px-4 text-sm">
+          Layani Pelanggan Berikutnya →
+        </button>
+      </div>
+    </div>
+
+    <!-- Shift Summary Modal -->
+    <div id="shift-end-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border-2 border-amber-300 animate-pop text-center">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold mb-2">⏰ Shift Selesai!</span>
+        <h2 class="font-display text-3xl font-black text-[#23140e]">Rekap Dapur Hari Ini</h2>
+        <div class="grid grid-cols-3 gap-3 my-5">
+          <div class="bg-[#fcf8f2] p-3 rounded-2xl border border-[#ead9c5]">
+            <p class="text-[10px] font-bold text-stone-500 uppercase">Skor</p>
+            <p id="end-score" class="font-display text-xl font-black text-[#c62828]">0</p>
+          </div>
+          <div class="bg-[#fcf8f2] p-3 rounded-2xl border border-[#ead9c5]">
+            <p class="text-[10px] font-bold text-stone-500 uppercase">Pelanggan</p>
+            <p id="end-served" class="font-display text-xl font-black text-[#23140e]">0</p>
+          </div>
+          <div class="bg-[#fcf8f2] p-3 rounded-2xl border border-[#ead9c5]">
+            <p class="text-[10px] font-bold text-stone-500 uppercase">Omzet</p>
+            <p id="end-cash" class="font-display text-base font-black text-emerald-700">Rp 0</p>
+          </div>
+        </div>
+        <p id="end-rank" class="text-sm font-bold text-amber-900 mb-5">Peringkat: Kepala Chef Tungku Cipto! 🏆</p>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button id="btn-replay-rush" type="button" class="flex-1 btn-primary py-3 text-sm">Main Lagi (Rush)</button>
+          <button id="btn-switch-chill" type="button" class="flex-1 btn-secondary py-3 text-sm">Mode Santai</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/shared.js"></script>
+  <script src="js/minigame.js"></script>
+</body>
+</html>

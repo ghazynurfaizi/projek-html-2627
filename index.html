@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Red Pizza Tungku Cirebon — Pizza Panggang Tungku & Mini Game Chef</title>
+  <meta name="description" content="Red Pizza Tungku Cirebon: Italian Pizza adonan tipis panggang tungku asli di Cipto, Sumber, Perumnas & CSB. Cek lokasi gerai lengkap & mainkan mini game Chef Tungku!">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-oven-pattern antialiased selection:bg-red-700 selection:text-white">
+
+  <div id="site-header"></div>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section class="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-100/90 border border-red-200 text-red-900 text-xs font-bold tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+              <span>🔥 Autentik Tungku Bata Panas di Cirebon</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-black text-[#23140e] leading-[1.08] tracking-tight">
+              Aroma Tungku Asli, <span class="text-[#c62828] italic">Adonan Tipis</span> Renyah ala Italia di Cirebon.
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#5d473d] leading-relaxed max-w-xl">
+              Nikmati kelezatan <strong>Red Pizza Tungku Cirebon</strong> — adonan tipis rendah gluten dengan pinggiran <em>crispy</em> berpadu keju mozzarella melimpah, smoked beef, dan saus tomat Italia segar langsung dari tungku menyala.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="gerai.html" class="btn-primary px-6 py-3.5 inline-flex items-center gap-2 text-sm sm:text-base">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                <span>Lihat Lokasi & Alamat Gerai</span>
+              </a>
+              <a href="minigame.html" class="btn-secondary px-6 py-3.5 inline-flex items-center gap-2 text-sm sm:text-base border-amber-400 bg-amber-50/70 hover:bg-amber-100/70">
+                <i data-lucide="gamepad-2" class="w-5 h-5 text-red-700"></i>
+                <span>Main Mini Game Buat Pizza</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-5 border-t border-[#ead9c5]">
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-black text-[#c62828]">4 Gerai</p>
+                <p class="text-xs text-stone-600 font-medium">Kota & Kab. Cirebon</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-black text-[#23140e]">09–22</p>
+                <p class="text-xs text-stone-600 font-medium">Buka Setiap Hari (WIB)</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-black text-[#e65100]">Rp17rb+</p>
+                <p class="text-xs text-stone-600 font-medium">Menu Ramah Kantong</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-3xl overflow-hidden border-4 border-white shadow-2xl ember-glow bg-[#2d140c]">
+              <img
+                src="assets/hero-tungku.jpg"
+                alt="Tungku Kayu Bakar Red Pizza Cirebon"
+                class="w-full h-[360px] sm:h-[440px] object-cover"
+                onerror="this.style.display='none'; document.getElementById('hero-fallback').classList.remove('hidden');"
+              >
+              <div id="hero-fallback" class="hidden w-full h-[360px] sm:h-[440px] bg-gradient-to-br from-[#3b150d] via-[#7c1d13] to-[#c62828] flex flex-col items-center justify-center text-center p-8 text-amber-50">
+                <span class="text-7xl mb-4">🍕🔥</span>
+                <p class="font-display text-2xl font-bold">Tungku Kayu Bakar Cirebon</p>
+                <p class="text-sm text-amber-200 mt-1">Italian Thin-Crust Pizza & Comfort Food</p>
+              </div>
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 text-white">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <span class="text-[11px] uppercase tracking-widest font-bold text-amber-300">Signature Wood-Fired</span>
+                    <h2 class="font-display text-xl font-bold">Traffic Light &amp; Meat Lover Tungku</h2>
+                  </div>
+                  <a href="menu.html" class="px-4 py-2 rounded-xl bg-white text-[#23140e] text-xs font-extrabold hover:bg-amber-100 transition-colors">
+                    Jelajahi Menu →
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Mini Card -->
+            <div class="hidden sm:flex items-center gap-3 bg-white/95 backdrop-blur px-4 py-3 rounded-2xl shadow-xl border border-[#ead9c5] absolute -bottom-5 -left-5 float-slow">
+              <div class="w-11 h-11 rounded-xl bg-amber-100 flex items-center justify-center text-2xl">👨‍🍳</div>
+              <div>
+                <p class="text-xs font-extrabold text-[#23140e]">Tantangan Chef Tungku!</p>
+                <p class="text-[11px] text-stone-500">Buat pizza sesuai pesanan pelanggan</p>
+              </div>
+              <a href="minigame.html" class="ml-2 px-3 py-1.5 rounded-lg bg-red-700 text-white text-xs font-bold hover:bg-red-800">
+                Main
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KEUNGGULAN KONSEP TUNGKU ================= -->
+    <section class="py-14 bg-[#f6ede0]/75 border-y border-[#ead9c5]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-red-700">Kenapa Red Pizza Tungku?</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-black text-[#23140e] mt-2">
+            Dua Karakter Pizza, Satu Kualitas Juara
+          </h2>
+          <p class="text-sm sm:text-base text-stone-600 mt-2">
+            Dari adonan tipis renyah panggang tungku ala Italia hingga pizza empuk American-style &amp; menu pendamping favorit keluarga Cirebon.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="card-warm rounded-2xl p-6">
+            <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-700 flex items-center justify-center mb-4">
+              <i data-lucide="flame" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-[#23140e] mb-2">Panggang Tungku Panas Tinggi</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Cabang <strong>Tungku Cipto</strong> &amp; <strong>Tungku Sumber</strong> memanggang langsung di tungku bata agar pinggiran roti melepuh renyah (<em>crispy blistered crust</em>) dan aromanya khas.
+            </p>
+          </div>
+
+          <div class="card-warm rounded-2xl p-6">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center mb-4">
+              <i data-lucide="wheat" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-[#23140e] mb-2">Adonan Tipis Rendah Gluten</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Varian Italian Pizza dirancang lebih tipis dan ringan sehingga tidak membuat enek, menonjolkan cita rasa saus tomat Italia, mozzarella, dan topping premium.
+            </p>
+          </div>
+
+          <div class="card-warm rounded-2xl p-6">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-4">
+              <i data-lucide="bike" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-[#23140e] mb-2">Lengkap &amp; Mudah Dipesan</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Selain pizza tungku, tersedia Lasagna, Zuppa Soup, Red Fire Chicken, Burger, dan Kopi Susu Gula Aren — siap santap di tempat atau via <strong>Red Antar</strong>, GoFood, GrabFood &amp; ShopeeFood.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MENU UNGGULAN PREVIEW ================= -->
+    <section class="py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-red-700">Favorit Warga Cirebon</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-black text-[#23140e] mt-1">Menu Best Seller Dari Tungku</h2>
+          </div>
+          <a href="menu.html" class="inline-flex items-center gap-2 text-sm font-bold text-red-700 hover:text-red-900">
+            <span>Lihat Semua 16 Menu &amp; Harga</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl overflow-hidden border border-[#ead9c5] shadow-lg bg-white">
+              <img
+                src="assets/pizza-spread.jpg"
+                alt="Pilihan Menu Red Pizza Tungku Cirebon"
+                class="w-full h-72 sm:h-80 object-cover"
+                onerror="this.style.display='none';"
+              >
+              <div class="p-6">
+                <span class="inline-block px-2.5 py-1 rounded-full bg-red-100 text-red-800 text-[11px] font-bold mb-2">
+                  🍕 Paket &amp; Loyang Tungku
+                </span>
+                <h3 class="font-display text-2xl font-bold text-[#23140e]">Racikan Topping Melimpah</h3>
+                <p class="text-sm text-stone-600 mt-1.5">
+                  Cocok untuk kumpul keluarga, nongkrong sore di Jl. Cipto, atau pesan antar ke rumah di area Cirebon &amp; Sumber.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4" id="home-featured-menu">
+            <!-- Populated via inline script using shared data -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RINGKASAN 4 GERAI CIREBON ================= -->
+    <section class="py-16 bg-[#26120b] text-amber-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Temukan Gerai Terdekat</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-black text-white mt-1">Lokasi &amp; Alamat Red Pizza di Cirebon</h2>
+          </div>
+          <a href="gerai.html" class="px-5 py-2.5 rounded-xl bg-amber-400 text-[#23140e] text-sm font-extrabold hover:bg-amber-300 transition-colors inline-flex items-center gap-2 self-start md:self-auto">
+            <i data-lucide="map" class="w-4 h-4"></i>
+            <span>Buka Peta &amp; Detail Gerai</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="home-outlets-grid">
+          <!-- Populated from shared data -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROMO MINI GAME CTA ================= -->
+    <section class="py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-br from-[#c62828] via-[#a31b1b] to-[#68100d] text-white p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+            <div class="lg:col-span-7 space-y-4">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold uppercase tracking-wider">
+                🎮 Halaman Interaktif Spesial
+              </span>
+              <h2 class="font-display text-3xl sm:text-4xl font-black leading-tight">
+                Jadi Chef Red Pizza Tungku! Layani Pelanggan Cirebon Secepat Kilat
+              </h2>
+              <p class="text-amber-100/90 text-sm sm:text-base max-w-2xl leading-relaxed">
+                Pipihkan adonan tipis, oles saus tomat Italia atau krim carbonara, tabur mozzarella, susun topping pesanan pelanggan, panggang di tungku api menyala tanpa gosong, lalu antarkan langsung ke pelanggan!
+              </p>
+              <div class="pt-2 flex flex-wrap gap-3">
+                <a href="minigame.html" class="px-6 py-3.5 rounded-xl bg-amber-400 text-[#23140e] font-extrabold text-sm sm:text-base hover:bg-amber-300 transition-all shadow-lg inline-flex items-center gap-2">
+                  <i data-lucide="play" class="w-5 h-5"></i>
+                  <span>Mulai Main Mini Game Sekarang</span>
+                </a>
+                <a href="tentang.html" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm sm:text-base transition-all inline-flex items-center gap-2">
+                  <span>Tentang &amp; Pesan Antar</span>
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <div class="bg-black/25 backdrop-blur border border-white/15 rounded-2xl p-5 space-y-3">
+                <div class="flex items-center justify-between text-xs text-amber-200 font-bold">
+                  <span>CONTOH STRUK PESANAN</span>
+                  <span>MEJA #04 — KANG DIMAS</span>
+                </div>
+                <div class="bg-[#fcf8f2] text-[#23140e] rounded-xl p-4 space-y-2 text-sm shadow">
+                  <p class="font-extrabold text-red-700">🍕 Traffic Light Tungku</p>
+                  <ul class="text-xs text-stone-700 space-y-1">
+                    <li>✅ Saus Tomat Italia + Mozzarella</li>
+                    <li>✅ Topping: Smoked Beef, Paprika, Black Olive</li>
+                    <li>🔥 Panggang di Zona Hijau (Renyah Pas!)</li>
+                  </ul>
+                </div>
+                <p class="text-xs text-amber-100/80 text-center">Raih skor tertinggi &amp; bintang 5 dari setiap pelanggan!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/shared.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.renderSiteChrome("home");
+
+      const featuredIds = ["traffic-light", "meat-lover", "truffle-pizza", "carbonara-pizza"];
+      const featuredContainer = document.getElementById("home-featured-menu");
+      if (featuredContainer) {
+        featuredContainer.innerHTML = window.RED_PIZZA_DATA.menuItems
+          .filter((item) => featuredIds.includes(item.id))
+          .map(
+            (item) => `
+            <div class="card-warm rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-2xl">${item.emoji}</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200">${item.tag}</span>
+                </div>
+                <h3 class="font-display text-lg font-bold text-[#23140e]">${item.name}</h3>
+                <p class="text-xs text-stone-500 mt-1 leading-relaxed">${item.desc}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#f0e2d1] flex items-center justify-between">
+                <span class="font-extrabold text-base text-[#c62828]">${window.formatIDR(item.price)}</span>
+                <a href="menu.html" class="text-xs font-bold text-stone-700 hover:text-red-700">Pesan →</a>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      const outletsContainer = document.getElementById("home-outlets-grid");
+      if (outletsContainer) {
+        outletsContainer.innerHTML = window.RED_PIZZA_DATA.outlets
+          .map(
+            (o) => `
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-5 hover:border-amber-400/50 transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                  o.isTungku ? "bg-red-600/30 text-amber-200 border border-red-400/40" : "bg-amber-500/20 text-amber-200 border border-amber-400/30"
+                }">${o.badge}</span>
+                <span class="text-xs text-amber-200/80">🕒 ${o.hours.replace("Senin – Minggu: ", "")}</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white">${o.name}</h3>
+              <p class="text-sm text-amber-100/80 mt-1.5 leading-relaxed">${o.address}</p>
+              <div class="mt-4 flex flex-wrap items-center gap-3 text-xs">
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.mapQuery)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-amber-400 text-[#23140e] font-bold hover:bg-amber-300 transition-colors">
+                  📍 Google Maps
+                </a>
+                <a href="gerai.html#${o.id}" class="text-amber-200 hover:text-white font-semibold underline">
+                  Detail &amp; Rute →
+                </a>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
